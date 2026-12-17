@@ -1,0 +1,344 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Stores a student's overall XP, completed Physics sub-chapters, and bookmarked lessons.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "totalXp": { "type": "integer" },
+        "completedModuleIds": { "type": "array" },
+        "bookmarkedModuleIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "totalXp", "completedModuleIds", "bookmarkedModuleIds", "createdAt", "updatedAt"]
+    },
+    "AssessmentAttempt": {
+      "title": "AssessmentAttempt",
+      "description": "Records a student's completed latihan, 30-card quiz, or ulangan attempt.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mode": { "type": "string", "enum": ["LATIHAN", "QUIZ", "ULANGAN"] },
+        "subjectId": { "type": "string" },
+        "moduleId": { "type": "string" },
+        "title": { "type": "string" },
+        "score": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "passed": { "type": "boolean" },
+        "weakTopics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "mode", "subjectId", "moduleId", "title", "score", "correctCount", "totalQuestions", "durationSeconds", "passed", "weakTopics", "createdAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Personal Physics study note written by a student for a sub-chapter.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "moduleId": { "type": "string" },
+        "moduleTitle": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "moduleId", "moduleTitle", "content", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Registered administrator record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "authProof": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "authProof", "createdAt"]
+    },
+    "AdminSecurity": {
+      "title": "AdminSecurity",
+      "description": "Hashed admin password configuration (mutable by admins; master password stays outside database).",
+      "type": "object",
+      "properties": {
+        "passwordHash": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["passwordHash", "updatedBy", "updatedAt"]
+    },
+    "QuizExamConfig": {
+      "title": "QuizExamConfig",
+      "description": "Admin settings controlling displayed question count, card count, shuffling, exam duration, and passing grade.",
+      "type": "object",
+      "properties": {
+        "ulanganQuestionCount": { "type": "integer" },
+        "quizCardCount": { "type": "integer" },
+        "examDurationMinutes": { "type": "integer" },
+        "passingScore": { "type": "integer" },
+        "shuffleQuestions": { "type": "boolean" },
+        "shuffleOptions": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ulanganQuestionCount", "quizCardCount", "examDurationMinutes", "passingScore", "shuffleQuestions", "shuffleOptions", "updatedBy", "updatedAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Student roster entry managed by admin.",
+      "type": "object",
+      "properties": {
+        "nis": { "type": "string" },
+        "fullName": { "type": "string" },
+        "gender": { "type": "string", "enum": ["L", "P"] },
+        "classLevel": { "type": "string", "enum": ["X", "XI", "XII"] },
+        "classRoom": { "type": "string" },
+        "email": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nis", "fullName", "gender", "classLevel", "classRoom", "email", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PhysicsMaterial": {
+      "title": "PhysicsMaterial",
+      "description": "Admin-managed Physics sub-chapter material supporting image, video, and simulation links.",
+      "type": "object",
+      "properties": {
+        "classLevel": { "type": "string", "enum": ["X", "XI", "XII"] },
+        "chapterTitle": { "type": "string" },
+        "subChapterTitle": { "type": "string" },
+        "summary": { "type": "string" },
+        "contentBody": { "type": "string" },
+        "formula": { "type": "string" },
+        "imageUri": { "type": "string" },
+        "videoUri": { "type": "string" },
+        "simulationUrl": { "type": "string" },
+        "estimatedMinutes": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classLevel", "chapterTitle", "subChapterTitle", "summary", "contentBody", "formula", "imageUri", "videoUri", "simulationUrl", "estimatedMinutes", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PhysicsQuestion": {
+      "title": "PhysicsQuestion",
+      "description": "Admin-managed Physics question supporting 5-option MC, 5-option Complex MC, True/False, and optional image.",
+      "type": "object",
+      "properties": {
+        "classLevel": { "type": "string", "enum": ["X", "XI", "XII"] },
+        "chapterId": { "type": "string" },
+        "subChapterId": { "type": "string" },
+        "questionType": { "type": "string", "enum": ["PILIHAN_GANDA", "KOMPLEKS", "BENAR_SALAH"] },
+        "difficultyLevel": { "type": "string", "enum": ["MUDAH", "SEDANG", "SULIT"] },
+        "points": { "type": "integer" },
+        "prompt": { "type": "string" },
+        "imageUri": { "type": "string" },
+        "options": { "type": "array" },
+        "correctIndices": { "type": "array" },
+        "hint": { "type": "string" },
+        "explanation": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classLevel", "chapterId", "subChapterId", "questionType", "difficultyLevel", "points", "prompt", "imageUri", "options", "correctIndices", "hint", "explanation", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StudentDirectory": {
+      "title": "StudentDirectory",
+      "description": "Hashed-NIS lookup index allowing signed-in students to verify active enrollment by exact NIS without exposing roster listing.",
+      "type": "object",
+      "properties": {
+        "nis": { "type": "string" },
+        "fullName": { "type": "string" },
+        "gender": { "type": "string", "enum": ["L", "P"] },
+        "classLevel": { "type": "string", "enum": ["X", "XI", "XII"] },
+        "classRoom": { "type": "string" },
+        "email": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nis", "fullName", "gender", "classLevel", "classRoom", "updatedBy", "updatedAt"]
+    },
+    "StudentSession": {
+      "title": "StudentSession",
+      "description": "Current student access role (TAMU or verified SISWA_AKTIF bound to a registered NIS and classLevel).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["TAMU", "SISWA_AKTIF"] },
+        "nis": { "type": "string" },
+        "nisHash": { "type": "string" },
+        "fullName": { "type": "string" },
+        "gender": { "type": "string", "enum": ["", "L", "P"] },
+        "classLevel": { "type": "string", "enum": ["X", "XI", "XII"] },
+        "classRoom": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "nis", "nisHash", "fullName", "classLevel", "classRoom", "updatedAt"]
+    },
+    "StudentPresence": {
+      "title": "StudentPresence",
+      "description": "Live status of a signed-in student (online, active exam, profile photo, latest activity).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "nis": { "type": "string" },
+        "fullName": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "classRoom": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "status": { "type": "string", "enum": ["ONLINE", "MATERI", "LATIHAN", "QUIZ", "ULANGAN_AKTIF", "OFFLINE"] },
+        "activeActivityTitle": { "type": "string" },
+        "cheatCount": { "type": "integer" },
+        "lastEventType": { "type": "string" },
+        "lastEventDetail": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "nis", "fullName", "classLevel", "classRoom", "photoUri", "status", "activeActivityTitle", "cheatCount", "lastEventType", "lastEventDetail", "updatedAt"]
+    },
+    "StudentActivityLog": {
+      "title": "StudentActivityLog",
+      "description": "Chronological student activity log (login, NIS activation, photo/profile change, exam start/finish, learning events).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nis": { "type": "string" },
+        "studentName": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "classRoom": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "eventType": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "nis", "studentName", "classLevel", "classRoom", "email", "photoUri", "eventType", "title", "description", "createdAt"]
+    },
+    "ExamCheatLog": {
+      "title": "ExamCheatLog",
+      "description": "Separated anti-cheat violation log recorded during Ulangan.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nis": { "type": "string" },
+        "studentName": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "classRoom": { "type": "string" },
+        "email": { "type": "string" },
+        "examModuleId": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "violationType": { "type": "string" },
+        "violationCount": { "type": "integer" },
+        "maxViolations": { "type": "integer" },
+        "autoSubmitted": { "type": "boolean" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "nis", "studentName", "classLevel", "classRoom", "email", "examModuleId", "examTitle", "violationType", "violationCount", "maxViolations", "autoSubmitted", "description", "createdAt"]
+    },
+    "ClientStudentReport": {
+      "title": "ClientStudentReport",
+      "description": "Consolidated learning report & pending profile photo uploaded from client devices without requiring Google login, readable only by admin.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string" },
+        "clientDeviceId": { "type": "string" },
+        "role": { "type": "string", "enum": ["TAMU", "SISWA_AKTIF"] },
+        "nis": { "type": "string" },
+        "nisHash": { "type": "string" },
+        "fullName": { "type": "string" },
+        "classLevel": { "type": "string", "enum": ["X", "XI", "XII"] },
+        "classRoom": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "photoFileName": { "type": "string" },
+        "photoDriveUrl": { "type": "string" },
+        "photoDriveStatus": { "type": "string", "enum": ["NONE", "PENDING_UPLOAD", "UPLOADED"] },
+        "pendingPhotoBase64": { "type": "string" },
+        "totalXp": { "type": "integer" },
+        "completedModulesCount": { "type": "integer" },
+        "completedModuleIds": { "type": "array" },
+        "notesCount": { "type": "integer" },
+        "assessmentCount": { "type": "integer" },
+        "bestQuizScore": { "type": "integer" },
+        "avgExamScore": { "type": "integer" },
+        "assessmentSummaries": { "type": "array" },
+        "lastActivityTitle": { "type": "string" },
+        "updatedAtMillis": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "clientDeviceId", "role", "nis", "nisHash", "fullName", "classLevel", "classRoom", "email", "photoUri", "photoFileName", "photoDriveUrl", "photoDriveStatus", "pendingPhotoBase64", "totalXp", "completedModulesCount", "completedModuleIds", "notesCount", "assessmentCount", "bestQuizScore", "avgExamScore", "assessmentSummaries", "lastActivityTitle", "updatedAtMillis", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator registry."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/QuizExamConfig" },
+      "description": "Admin-controlled quiz and exam configuration."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Student roster managed by admin."
+    },
+    "/student_directory/{nisHash}": {
+      "schema": { "$ref": "#/entities/StudentDirectory" },
+      "description": "Single-document hashed-NIS verification index (list disabled)."
+    },
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/PhysicsMaterial" },
+      "description": "Admin-added Physics materials with image, video, and simulation links."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/PhysicsQuestion" },
+      "description": "Admin-added Physics questions across levels and types."
+    },
+    "/student_presence/{userId}": {
+      "schema": { "$ref": "#/entities/StudentPresence" },
+      "description": "Live student presence & active exam/profile status readable by admin."
+    },
+    "/student_logs/{logId}": {
+      "schema": { "$ref": "#/entities/StudentActivityLog" },
+      "description": "Student activity & profile change feed readable by admin."
+    },
+    "/exam_cheat_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ExamCheatLog" },
+      "description": "Separated anti-cheat violation logs during Ulangan readable by admin."
+    },
+    "/client_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ClientStudentReport" },
+      "description": "Consolidated client progress, assessment summary, and profile photo upload queue organized for admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Student learning profile and module completion summary."
+    },
+    "/users/{userId}/student_session/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudentSession" },
+      "description": "Active student role binding (TAMU or verified SISWA_AKTIF)."
+    },
+    "/users/{userId}/assessments/{attemptId}": {
+      "schema": { "$ref": "#/entities/AssessmentAttempt" },
+      "description": "Student latihan, quiz, and ulangan history."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Personal study notes per sub-chapter."
+    }
+  }
+}

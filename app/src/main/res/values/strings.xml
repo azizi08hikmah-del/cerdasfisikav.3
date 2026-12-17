@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">CerdasFisika</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_headline">Kuasai Fisika SMA Kelas X, XI &amp; XII</string>
+    <string name="auth_subtitle">Pelajari materi interaktif lengkap dengan gambar, video &amp; simulasi, uji kemampuan di kuis 30 kartu, dan taklukkan ulangan Fisika.</string>
+    <string name="auth_feature_materi">Materi Fisika Kelas X, XI, XII (Gambar, Video &amp; Simulasi)</string>
+    <string name="auth_feature_latihan">Kuis Permainan 30 Kartu dengan Skor Berlevel</string>
+    <string name="auth_feature_evaluasi">Ulangan Pilihan Ganda 5 Opsi, PG Kompleks &amp; Benar/Salah</string>
+    <string name="auth_sign_in_google">Masuk dengan Google</string>
+    <string name="auth_sign_in_note">Progres belajar, skor kuis kartu, dan nilai ulangan tersimpan aman di akun Anda.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_materi">Materi</string>
+    <string name="nav_quiz">Kuis Kartu</string>
+    <string name="nav_ulangan">Ulangan</string>
+    <string name="nav_progres">Progres</string>
+    <string name="nav_admin">Admin</string>
+
+    <!-- Home -->
+    <string name="home_greeting_prefix">Hello,</string>
+    <string name="home_hero_badge">Media Pembelajaran Fisika SMA</string>
+    <string name="home_hero_title">Siap Eksplorasi Konsep Fisika Hari Ini?</string>
+    <string name="home_quick_actions_title">Menu Belajar Fisika</string>
+    <string name="home_classes_title">Materi per Jenjang Kelas</string>
+    <string name="home_continue_title">Rekomendasi Sub Bab Berikutnya</string>
+
+    <!-- Mode Labels -->
+    <string name="mode_materi">Materi Fisika</string>
+    <string name="mode_latihan">Latihan Soal</string>
+    <string name="mode_quiz">Kuis 30 Kartu</string>
+    <string name="mode_ulangan">Ulangan Fisika</string>
+
+    <!-- Materi Detail -->
+    <string name="materi_mark_done">Tandai Paham (+30 XP)</string>
+    <string name="materi_already_done">Sub Bab Sudah Dikuasai</string>
+    <string name="materi_inline_check_title">Cek Pemahaman Cepat</string>
+    <string name="materi_notes_title">Catatan Fisikaku</string>
+    <string name="materi_notes_hint">Tulis rumus penting atau ringkasan konsep di sini...</string>
+    <string name="materi_notes_save">Simpan Catatan</string>
+    <string name="materi_bookmark_cd">Simpan materi ke daftar favorit</string>
+
+    <!-- Assessment -->
+    <string name="latihan_show_hint">Lihat Petunjuk</string>
+    <string name="latihan_check_answer">Periksa Jawaban</string>
+    <string name="assessment_next">Soal Berikutnya</string>
+    <string name="assessment_prev">Sebelumnya</string>
+    <string name="assessment_finish">Selesai &amp; Lihat Hasil</string>
+    <string name="ulangan_submit">Kumpulkan Ulangan</string>
+    <string name="ulangan_flag">Tandai Ragu-ragu</string>
+    <string name="ulangan_navigator_title">Daftar Nomor Soal</string>
+    <string name="ulangan_confirm_title">Kumpulkan Ulangan Sekarang?</string>
+    <string name="ulangan_confirm_body">Pastikan seluruh soal telah dijawab. Setelah dikumpulkan, nilai dan analisis pemahaman akan langsung dihitung.</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_confirm">Kumpulkan</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_sign_out">Keluar Akun</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "CerdasFisika",
+  "description": "Aplikasi media pembelajaran Fisika SMA Kelas X, XI, dan XII dengan materi interaktif (gambar, video, simulasi), latihan soal, kuis permainan 30 kartu, ulangan terstruktur, serta panel admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
